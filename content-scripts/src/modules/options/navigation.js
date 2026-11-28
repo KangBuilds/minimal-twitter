@@ -1,7 +1,6 @@
 import selectors from "../../selectors";
 import svgAssets from "../svgAssets";
 import addStyles, { removeStyles } from "../utilities/addStyles";
-import { createTypefullyUrl } from "../utilities/createTypefullyUrl";
 import { addSidebarButton } from "../utilities/sidebar";
 
 // Utilities
@@ -44,7 +43,6 @@ export const changeCallsButton = (state) => changeSidebarSetting("calls", state)
 export const changeTopicsButton = (state) => changeSidebarSetting("topics", state, addTopicsButton);
 export const changeCommunitiesButton = (state) => changeSidebarSetting("communities", state, addCommunitiesButton);
 export const changeListsButton = (state) => changeSidebarSetting("lists", state, addListsButton);
-export const changeAnalyticsButton = (state) => changeSidebarSetting("analytics", state, addAnalyticsButton);
 
 let tm1;
 export const addXPremiumButton = () => {
@@ -56,31 +54,6 @@ export const addXPremiumButton = () => {
       svgAsset: svgAssets.xPremium.normal,
     });
   }, 100);
-};
-
-let tm2;
-export const addAnalyticsButton = () => {
-  clearTimeout(tm2);
-  tm2 = setTimeout(() => {
-    addSidebarButton({
-      name: "Analytics",
-      svgAsset: svgAssets.grow.normal,
-      onClick: () => {
-        const profileLink = document.querySelector(`a[role="link"][data-testid="AppTabBar_Profile_Link"], ${selectors.newApp.navProfileLink}`);
-        const screenName = profileLink?.getAttribute("href").replace("/", "");
-
-        const url = createTypefullyUrl(
-          {
-            utm_content: "sidebar-grow-button",
-            "mt-screen-name": screenName,
-          },
-          "grow"
-        );
-
-        if (screenName) window.open(url, "_blank");
-      },
-    });
-  }, 200);
 };
 
 export const addTopicsButton = () => {

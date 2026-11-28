@@ -44,8 +44,6 @@ import {
   KeyTransparentSearch,
   KeyTrendsHomeTimeline,
   KeyTweetButton,
-  KeyTypefullyEnhancementsButtons,
-  KeyTypefullyGrowTab,
   KeyUnreadCountBadge,
   KeyVerifiedOrgsButton,
   KeyWriterMode,
@@ -56,7 +54,6 @@ import { changeFollowingAndFollowersCounts, changeLikeCount, changeReplyCount, c
 import changeHideViewCounts from "../options/hideViewCount";
 import { changeHideSearchBar, changeInterFont, changeTitleNotifications, changeTransparentSearchBar, changeTweetButton } from "../options/interface";
 import {
-  changeAnalyticsButton,
   changeArticlesButton,
   changeBookmarksButton,
   changeCallsButton,
@@ -90,7 +87,6 @@ import {
   changeTrendsHomeTimeline,
   changeTweetBorders,
 } from "../options/timeline";
-import { changeTypefullyEnhancementsButtons } from "../options/typefully";
 import { changeWriterMode } from "../options/writerMode";
 
 export const staticFeatures = {
@@ -105,7 +101,6 @@ export const staticFeatures = {
     changePromotedPosts(data[KeyRemovePromotedPosts]);
     changeTopicsToFollow(data[KeyRemoveTopicsToFollow]);
     changeTimelineTabs(data[KeyRemoveTimelineTabs], data[KeyWriterMode]);
-    changeTypefullyEnhancementsButtons(data[KeyTypefullyEnhancementsButtons]);
     changeFollowingAndFollowersCounts(data[KeyFollowCount]);
     changeReplyCount(data[KeyReplyCount]);
     changeRetweetCount(data[KeyRetweetCount]);
@@ -143,7 +138,6 @@ export const staticFeatures = {
     changeMoneyButton(data[KeyMoneyButton]);
     changeCallsButton(data[KeyCallsButton]);
     changeVerifiedOrgsButton(data[KeyVerifiedOrgsButton]);
-    changeAnalyticsButton(data[KeyTypefullyGrowTab]);
   },
   advanced: (data) => {
     changeCustomCss(data[KeyCustomCss]);

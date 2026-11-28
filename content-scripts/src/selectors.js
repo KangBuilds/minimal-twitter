@@ -23,7 +23,6 @@ selectors.sidebarLinks = {
   lists: `${selectors.leftSidebar} a[href*="lists"][role="link"][aria-label]`,
   xPremium: `${selectors.leftSidebar} a[href*="premium"][role="link"][aria-label]`,
   verifiedOrgs: `${selectors.leftSidebar} a[href*="verified-orgs"][role="link"][aria-label]`,
-  analytics: `${selectors.leftSidebar} .mt-sidebar-button[aria-label="Analytics"]`,
   grok: `${selectors.leftSidebar} a[href*="grok"][role="link"][aria-label]`,
   creatorStudio: `html:not([data-app-version]) ${selectors.leftSidebarLinks} a[href="/i/jf/creators/studio"]`,
   money: `html:not([data-app-version]) ${selectors.leftSidebarLinks} a[href="/i/money"]`,
@@ -62,8 +61,6 @@ selectors.modalBackground = `${selectors.modalExternalWrapper} > div:empty`;
 selectors.modalWrapper = `div[aria-labelledby="modal-header"][role="dialog"]`;
 selectors.modalUi = `${selectors.modalWrapper} > div`;
 selectors.tweetButton = `[data-testid="SideNav_NewTweet_Button"]`;
-// Settings
-selectors.securityAndAccountAccess = `[data-testid="accountAccessScreen"]`;
 
 // X's rewritten web app has no data-testid attributes. Its layout rules live in css/main.css; these serve
 // the features that need JavaScript there.
@@ -72,9 +69,5 @@ selectors.newApp.root = `html[data-app-version]`;
 selectors.newApp.nav = `[data-rail-overflow] nav`;
 selectors.newApp.navProfileLink = `${selectors.newApp.nav} > a:has(svg[data-icon="icon-person"])`;
 selectors.newApp.viewCount = `[role="group"] > :is(div:has(> a[href$="/analytics"]), [data-engagement-action="generic"])`;
-selectors.newApp.composerForm = `[data-media-upload-dropzone] form:has(textarea)`;
-selectors.newApp.composerDialog = `[role="dialog"][data-slot="xds-modal-surface"]:has([data-media-upload-dropzone] textarea)`;
-selectors.newApp.composerButton = `button[data-slot="xds-button"]`;
-selectors.newApp.composerScheduleTrigger = `${selectors.newApp.composerForm} button[aria-expanded="true"][aria-controls]:has(svg[data-icon="icon-calendar-schedule"])`;
 
 export default selectors;
