@@ -6,6 +6,9 @@ export const KeyXPremiumButton = "xPremiumButton";
 export const KeyVerifiedOrgsButton = "verifiedOrgsButton";
 export const KeyTypefullyGrowTab = "typefullyGrowTab";
 export const KeyGrokButton = "grokButton";
+export const KeyCreatorStudioButton = "creatorStudioButton";
+export const KeyMoneyButton = "moneyButton";
+export const KeyCallsButton = "callsButton";
 export const KeyTrendsHomeTimeline = "trendsHomeTimeline";
 export const KeyRemoveTimelineTabs = "removeTimelineTabs";
 export const KeyWriterMode = "writerMode";
@@ -83,6 +86,9 @@ export const allSettingsKeys = [
   KeyNotificationsButton,
   KeyMessagesButton,
   KeyGrokButton,
+  KeyCreatorStudioButton,
+  KeyMoneyButton,
+  KeyCallsButton,
   KeyXPremiumButton,
   KeyListsButton,
   KeyBookmarksButton,
@@ -142,6 +148,9 @@ export const defaultPreferences = {
   [KeyNotificationsButton]: "on",
   [KeyMessagesButton]: "on",
   [KeyGrokButton]: "on",
+  [KeyCreatorStudioButton]: "on",
+  [KeyMoneyButton]: "on",
+  [KeyCallsButton]: "on",
   [KeyXPremiumButton]: "off",
   [KeyListsButton]: "on",
   [KeyBookmarksButton]: "on",

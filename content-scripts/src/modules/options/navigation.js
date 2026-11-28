@@ -38,6 +38,9 @@ export const changeVerifiedOrgsButton = (state) => changeSidebarSetting("verifie
 export const changeProfileButton = (state) => changeSidebarSetting("profile", state);
 export const changeXPremiumButton = (state) => changeSidebarSetting("xPremium", state, addXPremiumButton);
 export const changeGrokButton = (state) => changeSidebarSetting("grok", state);
+export const changeCreatorStudioButton = (state) => changeSidebarSetting("creatorStudio", state);
+export const changeMoneyButton = (state) => changeSidebarSetting("money", state);
+export const changeCallsButton = (state) => changeSidebarSetting("calls", state);
 export const changeTopicsButton = (state) => changeSidebarSetting("topics", state, addTopicsButton);
 export const changeCommunitiesButton = (state) => changeSidebarSetting("communities", state, addCommunitiesButton);
 export const changeListsButton = (state) => changeSidebarSetting("lists", state, addListsButton);

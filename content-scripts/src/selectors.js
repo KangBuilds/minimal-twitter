@@ -25,6 +25,9 @@ selectors.sidebarLinks = {
   verifiedOrgs: `${selectors.leftSidebar} a[href*="verified-orgs"][role="link"][aria-label]`,
   analytics: `${selectors.leftSidebar} .mt-sidebar-button[aria-label="Analytics"]`,
   grok: `${selectors.leftSidebar} a[href*="grok"][role="link"][aria-label]`,
+  creatorStudio: `html:not([data-app-version]) ${selectors.leftSidebarLinks} a[href="/i/jf/creators/studio"]`,
+  money: `html:not([data-app-version]) ${selectors.leftSidebarLinks} a[href="/i/money"]`,
+  calls: `html:not([data-app-version]) ${selectors.leftSidebarLinks} a:is([data-testid="AppTabBar_Calls_Link"], [href="/i/calls"])`,
 };
 selectors.accountSwitcherButton = `[data-testid="SideNav_AccountSwitcher_Button"]`;
 selectors.leftSidebarLabel = `${selectors.leftSidebarLinks} > * > div > div + div:last-child`;

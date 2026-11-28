@@ -8,7 +8,9 @@
 import {
   KeyArticlesButton,
   KeyBookmarksButton,
+  KeyCallsButton,
   KeyCommunitiesButton,
+  KeyCreatorStudioButton,
   KeyCustomCss,
   KeyExploreButton,
   KeyFollowCount,
@@ -21,6 +23,7 @@ import {
   KeyLikeCount,
   KeyListsButton,
   KeyMessagesButton,
+  KeyMoneyButton,
   KeyNavigationButtonsLabels,
   KeyNavigationCenter,
   KeyNotificationsButton,
@@ -56,13 +59,16 @@ import {
   changeAnalyticsButton,
   changeArticlesButton,
   changeBookmarksButton,
+  changeCallsButton,
   changeCommunitiesButton,
+  changeCreatorStudioButton,
   changeExploreButton,
   changeGrokButton,
   changeHomeButton,
   changeJobsButton,
   changeListsButton,
   changeMessagesButton,
+  changeMoneyButton,
   changeNavigationButtonsLabels,
   changeNavigationCenter,
   changeNotificationsButton,
@@ -133,6 +139,9 @@ export const staticFeatures = {
     changeProfileButton(data[KeyProfileButton]);
     changeXPremiumButton(data[KeyXPremiumButton]);
     changeGrokButton(data[KeyGrokButton]);
+    changeCreatorStudioButton(data[KeyCreatorStudioButton]);
+    changeMoneyButton(data[KeyMoneyButton]);
+    changeCallsButton(data[KeyCallsButton]);
     changeVerifiedOrgsButton(data[KeyVerifiedOrgsButton]);
     changeAnalyticsButton(data[KeyTypefullyGrowTab]);
   },
