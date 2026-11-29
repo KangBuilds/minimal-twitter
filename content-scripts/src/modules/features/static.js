@@ -21,7 +21,6 @@ import {
   KeyInterFont,
   KeyJobsButton,
   KeyLikeCount,
-  KeyListsButton,
   KeyMessagesButton,
   KeyMoneyButton,
   KeyNavigationButtonsLabels,
@@ -63,7 +62,6 @@ import {
   changeGrokButton,
   changeHomeButton,
   changeJobsButton,
-  changeListsButton,
   changeMessagesButton,
   changeMoneyButton,
   changeNavigationButtonsLabels,
@@ -130,7 +128,6 @@ export const staticFeatures = {
     changeArticlesButton(data[KeyArticlesButton]);
     changeCommunitiesButton(data[KeyCommunitiesButton]);
     changeTopicsButton(data[KeyTopicsButton]);
-    changeListsButton(data[KeyListsButton]);
     changeProfileButton(data[KeyProfileButton]);
     changeXPremiumButton(data[KeyXPremiumButton]);
     changeGrokButton(data[KeyGrokButton]);

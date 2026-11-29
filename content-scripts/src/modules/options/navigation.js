@@ -42,7 +42,6 @@ export const changeMoneyButton = (state) => changeSidebarSetting("money", state)
 export const changeCallsButton = (state) => changeSidebarSetting("calls", state);
 export const changeTopicsButton = (state) => changeSidebarSetting("topics", state, addTopicsButton);
 export const changeCommunitiesButton = (state) => changeSidebarSetting("communities", state, addCommunitiesButton);
-export const changeListsButton = (state) => changeSidebarSetting("lists", state, addListsButton);
 
 let tm1;
 export const addXPremiumButton = () => {
@@ -69,14 +68,6 @@ export const addCommunitiesButton = () => {
     name: "Communities",
     userHref: "/communities",
     svgAsset: svgAssets.communities.normal,
-  });
-};
-
-export const addListsButton = () => {
-  addSidebarButton({
-    name: "Lists",
-    userHref: "/lists",
-    svgAsset: svgAssets.lists.normal,
   });
 };
 

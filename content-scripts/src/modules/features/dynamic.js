@@ -11,7 +11,6 @@ import {
   KeyCommunitiesButton,
   KeyHideGrokDrawer,
   KeyHideViewCount,
-  KeyListsButton,
   KeyRemoveTimelineTabs,
   KeyTopicsButton,
   KeyTrendsHomeTimeline,
@@ -20,7 +19,7 @@ import {
   KeyNavigationButtonsLabels
 } from "../../../../storage-keys";
 import changeHideViewCounts from "../options/hideViewCount";
-import { addCommunitiesButton, addListsButton, addTopicsButton, addXPremiumButton, hideGrokDrawer, changeNavigationButtonsLabels } from "../options/navigation";
+import { addCommunitiesButton, addTopicsButton, addXPremiumButton, hideGrokDrawer, changeNavigationButtonsLabels } from "../options/navigation";
 import { changeTimelineTabs, changeTrendsHomeTimeline, enableGrokDrawerOnGrokButtonClick } from "../options/timeline";
 import { changeWriterMode } from "../options/writerMode";
 import hideRightSidebar from "../utilities/hideRightSidebar";
@@ -43,11 +42,10 @@ export const dynamicFeatures = {
     changeNavigationButtonsLabels(data[KeyNavigationButtonsLabels]);
   },
   sidebarButtons: async () => {
-    const data = await getStorage([KeyListsButton, KeyCommunitiesButton, KeyTopicsButton, KeyXPremiumButton]);
+    const data = await getStorage([KeyCommunitiesButton, KeyTopicsButton, KeyXPremiumButton]);
 
     if (!data) return;
 
-    if (data[KeyListsButton] === "on") addListsButton();
     if (data[KeyCommunitiesButton] === "on") addCommunitiesButton();
     if (data[KeyTopicsButton] === "on") addTopicsButton();
     if (data[KeyXPremiumButton] === "on") addXPremiumButton();

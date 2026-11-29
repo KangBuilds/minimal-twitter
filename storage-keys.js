@@ -1,5 +1,4 @@
 export const KeyExtensionStatus = "extensionStatus";
-export const KeyListsButton = "listsButton";
 export const KeyCommunitiesButton = "communitiesButton";
 export const KeyTopicsButton = "topicsButton";
 export const KeyXPremiumButton = "xPremiumButton";
@@ -87,7 +86,6 @@ export const allSettingsKeys = [
   KeyMoneyButton,
   KeyCallsButton,
   KeyXPremiumButton,
-  KeyListsButton,
   KeyBookmarksButton,
   KeyJobsButton,
   KeyCommunitiesButton,
@@ -147,7 +145,6 @@ export const defaultPreferences = {
   [KeyMoneyButton]: "off",
   [KeyCallsButton]: "off",
   [KeyXPremiumButton]: "off",
-  [KeyListsButton]: "on",
   [KeyBookmarksButton]: "on",
   [KeyJobsButton]: "off",
   [KeyCommunitiesButton]: "off",

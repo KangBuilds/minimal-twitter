@@ -12,7 +12,6 @@ import {
   KeyHideGrokDrawer,
   KeyHomeButton,
   KeyJobsButton,
-  KeyListsButton,
   KeyMessagesButton,
   KeyMoneyButton,
   KeyNavigationButtonsLabels,
@@ -131,15 +130,6 @@ const Communities = () => (
   </IconButton>
 );
 
-const Lists = () => (
-  <IconButton storageKey={KeyListsButton} label="Lists">
-    <path
-      className="fill-current"
-      d="M3 4.5A2.5 2.5 0 015.5 2h13A2.5 2.5 0 0121 4.5v15a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 19.5v-15zM5.5 4c-.28 0-.5.22-.5.5v15c0 .28.22.5.5.5h13c.28 0 .5-.22.5-.5v-15c0-.28-.22-.5-.5-.5h-13zM16 10H8V8h8v2zm-8 2h8v2H8v-2z"
-    />
-  </IconButton>
-);
-
 const Topics = () => (
   <IconButton storageKey={KeyTopicsButton} label="Topics">
     <path
@@ -238,7 +228,6 @@ const NavigationSection = () => {
             <Messages />
             <Grok />
             <XPremium />
-            <Lists />
             <Bookmarks />
             <Jobs />
             <Communities />

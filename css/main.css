@@ -397,7 +397,6 @@ html[data-app-version]:has(style#mt-style-jobs) [data-rail-overflow] nav > a[hre
 html[data-app-version]:has(style#mt-style-articles) [data-rail-overflow] nav > a[href="/compose/articles"],
 html[data-app-version]:has(style#mt-style-communities) [data-rail-overflow] nav > a[href*="communities"]:not(:has(svg[data-icon="icon-person"])),
 html[data-app-version]:has(style#mt-style-topics) [data-rail-overflow] nav > a[href*="topics"]:not(:has(svg[data-icon="icon-person"])),
-html[data-app-version]:has(style#mt-style-lists) [data-rail-overflow] nav > a[href*="lists"]:not(:has(svg[data-icon="icon-person"])),
 html[data-app-version]:has(style#mt-style-verifiedOrgs) [data-rail-overflow] nav > a[href*="verified-orgs"]:not(:has(svg[data-icon="icon-person"])),
 html[data-app-version]:has(style#mt-style-profile) [data-rail-overflow] nav > a:has(svg[data-icon="icon-person"]),
 html[data-app-version]:has(style#mt-style-analytics) [data-rail-overflow] nav > .mt-sidebar-button[data-mt-name="Analytics"] {
