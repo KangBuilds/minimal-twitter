@@ -94,8 +94,18 @@ const addStyleToRemoveLabels = () => {
   addStyles(
     "removeLabels",
     `
+    ${selectors.leftSidebarLinks} > * {
+      width: fit-content;
+    }
     ${selectors.leftSidebarLinks} > * > div > div + div:last-child {
       display: none;
+    }
+    ${selectors.leftSidebar} > div > div > div > div:has(${selectors.accountSwitcherButton}) {
+      width: fit-content;
+    }
+    ${selectors.leftSidebar} ${selectors.accountSwitcherButton} {
+      width: fit-content;
+      flex-grow: 0;
     }
     ${selectors.accountSwitcherLabel} {
       display: none;
