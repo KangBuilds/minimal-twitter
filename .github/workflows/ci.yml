@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - custom
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Test, Lint, and Build Bundles
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Lint popup
+        run: pnpm --dir popup lint
+
+      - name: Check popup formatting
+        run: pnpm --dir popup check:prettier
+
+      - name: Build extension bundles
+        run: pnpm build All
+
+      - name: Verify extension archives
+        run: |
+          unzip -t bundle/chrome.zip
+          unzip -t bundle/firefox.zip
+          node --input-type=module -e '
+            import { execFileSync } from "node:child_process";
+            import { MANIFEST_CHROME, MANIFEST_FIREFOX } from "./extension-manifests.js";
+
+            const chromeManifest = JSON.parse(
+              execFileSync("unzip", ["-p", "bundle/chrome.zip", "manifest.json"], { encoding: "utf8" })
+            );
+            const firefoxManifest = JSON.parse(
+              execFileSync("unzip", ["-p", "bundle/firefox.zip", "manifest.json"], { encoding: "utf8" })
+            );
+
+            if (chromeManifest.version !== MANIFEST_CHROME.version) {
+              throw new Error(`Chrome manifest version mismatch: ${chromeManifest.version} !== ${MANIFEST_CHROME.version}`);
+            }
+            if (firefoxManifest.version !== MANIFEST_FIREFOX.version) {
+              throw new Error(`Firefox manifest version mismatch: ${firefoxManifest.version} !== ${MANIFEST_FIREFOX.version}`);
+            }
+            console.log(`Verified Chrome (${chromeManifest.version}) and Firefox (${firefoxManifest.version}) archives.`);
+          '
+
+      - name: Upload extension bundles
+        uses: actions/upload-artifact@v4
+        with:
+          name: minimal-twitter-bundles
+          path: |
+            bundle/chrome.zip
+            bundle/firefox.zip
+          if-no-files-found: error
